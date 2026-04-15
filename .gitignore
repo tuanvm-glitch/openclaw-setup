@@ -1,0 +1,36 @@
+# Secrets & credentials
+agents/*/agent/auth-profiles.json
+agents/*/agent/auth-state.json
+agents/*/agent/*.env
+!agents/*/agent/*.example.env
+openclaw.json
+
+# Session history
+agents/*/sessions/
+
+# Runtime state & logs
+logs/
+browser/
+completions/
+media/
+memory/
+telegram/
+cron/jobs.json
+devices/
+flows/
+tasks/
+sandbox/
+sandboxes/
+
+# Billing proxy runtime
+billing-proxy/proxy.log
+billing-proxy/proxy.error.log
+billing-proxy/config.json
+billing-proxy/node_modules/
+
+# Backup files
+openclaw.json.bak*
+openclaw.json.pre-*
+
+# OS
+.DS_Store

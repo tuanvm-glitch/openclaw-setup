@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.4.9",
+    "lastTouchedAt": "2026-04-15T00:00:00.000Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-03T16:06:54.010Z",
+    "lastRunVersion": "2026.3.2",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "anthropic:manual": {
+        "provider": "anthropic",
+        "mode": "token"
+      },
+      "anthropic:claude-cli": {
+        "provider": "claude-cli",
+        "mode": "oauth"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "1h"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "heartbeat": {
+        "every": "1h"
+      },
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      },
+      "models": {
+        "claude-cli/claude-sonnet-4-6": {},
+        "claude-cli/claude-opus-4-6": {},
+        "claude-cli/claude-haiku-4-5": {},
+        "anthropic/claude-sonnet-4-6": {}
+      }
+    },
+    "list": [
+      {
+        "id": "user-guide",
+        "name": "user-guide",
+        "workspace": "<YOUR_PROJECT>/docs/user-guide",
+        "agentDir": "<HOME>/.openclaw/agents/user-guide/agent",
+        "model": "anthropic/claude-sonnet-4-6",
+        "sandbox": {
+          "mode": "off"
+        },
+        "tools": {
+          "fs": {
+            "workspaceOnly": false
+          },
+          "sandbox": {
+            "tools": {
+              "allow": [
+                "read",
+                "write",
+                "edit",
+                "exec"
+              ],
+              "deny": [
+                "process",
+                "browser",
+                "canvas",
+                "sessions_spawn",
+                "sessions_send",
+                "nodes",
+                "cron",
+                "gateway",
+                "telegram",
+                "subagents"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "user-guide",
+      "match": {
+        "channel": "telegram",
+        "accountId": "<TELEGRAM_GROUP_ID>"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "<TELEGRAM_BOT_TOKEN>",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "<TELEGRAM_USER_ID>"
+      ],
+      "groupPolicy": "allowlist",
+      "textChunkLimit": 4000,
+      "streaming": {
+        "mode": "off"
+      },
+      "groups": {
+        "<TELEGRAM_GROUP_ID>": {
+          "requireMention": true,
+          "groupPolicy": "open",
+          "systemPrompt": "You are CKU Guide Bot — FAQ assistant for all AOV.AI apps: CKU, FG, BU, PPU, CD. Read SOUL.md for full instructions. Respond in Vietnamese unless asked in English. Be concise. Always cite sources."
+        }
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "<GATEWAY_TOKEN>"
+    }
+  },
+  "plugins": {
+    "allow": [
+      "claude-code",
+      "telegram",
+      "anthropic"
+    ],
+    "load": {
+      "paths": []
+    },
+    "entries": {
+      "claude-code": {
+        "enabled": true,
+        "config": {
+          "image": "ghcr.io/13rac1/openclaw-claude-code:latest",
+          "runtime": "docker",
+          "startupTimeout": 30,
+          "idleTimeout": 300,
+          "memory": "1g",
+          "cpus": "2.0",
+          "network": "bridge",
+          "workspacesDir": "<YOUR_PROJECT>",
+          "sessionIdleTimeout": 7200
+        }
+      },
+      "anthropic": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "claude-code": {
+        "source": "npm",
+        "spec": "@13rac1/openclaw-plugin-claude-code",
+        "installPath": "<HOME>/.openclaw/extensions/claude-code",
+        "version": "1.1.0",
+        "resolvedName": "@13rac1/openclaw-plugin-claude-code"
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "anthropic": {
+        "baseUrl": "http://127.0.0.1:18801",
+        "models": []
+      }
+    }
+  }
+}
